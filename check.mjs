@@ -12,6 +12,8 @@ const steps = [
   ['node', ['--test', join(root, 'tests', 'smoke.test.mjs')]],
 ];
 
+spawnSync('python', ['lint_log.py'], { stdio: 'inherit', cwd: root });
+
 for (const [cmd, args] of steps) {
   const result = spawnSync(process.execPath, args, { stdio: 'inherit', cwd: root });
   if (result.status !== 0) {
